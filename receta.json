@@ -1,0 +1,74 @@
+{
+  "grupos": [
+    {
+      "nombre": "El agente sabe dónde está",
+      "patrones": [
+        {
+          "patron": "Cada terminal sabe qué tarea es",
+          "tecnica": "Contexto por variables de entorno.",
+          "para": "Que el agente sepa en qué tarea trabaja sin que nadie se lo diga.",
+          "como": "Cada terminal arranca con el identificador de su tarea y la ruta del proyecto ya puestos.",
+          "donde": "src/main/platform/electron-pty.ts",
+          "estado": "en uso"
+        },
+        {
+          "patron": "Un solo sitio para el plan",
+          "tecnica": "Una skill que obliga a leer y escribir en el documento de la tarea.",
+          "para": "Que el agente lea todo el contexto antes de actuar y no deje planes sueltos por el repo.",
+          "como": "Antes de nada lee el documento de su tarjeta. Su plan lo escribe ahí mismo.",
+          "donde": ".claude/skills/familiar-agent/SKILL.md",
+          "estado": "en uso"
+        },
+        {
+          "patron": "El CLI reparte las instrucciones",
+          "tecnica": "Instrucciones generadas, iguales para todos los agentes.",
+          "para": "Que todos trabajen igual y un ajuste del proyecto les llegue a todos.",
+          "como": "Una orden imprime las instrucciones base más lo que el proyecto tenga activado.",
+          "donde": "src/cli/commands/agents.ts, src/shared/prompts.ts",
+          "estado": "en uso"
+        }
+      ]
+    },
+    {
+      "nombre": "El tablero se mueve solo",
+      "patrones": [
+        {
+          "patron": "Ganchos que mueven la tarjeta",
+          "tecnica": "Ganchos de la sesión del agente.",
+          "para": "Ver en el tablero cómo va cada agente sin que nadie lo actualice.",
+          "como": "Al recibir un encargo, la tarjeta pasa a «en curso». Al terminar, pasa a «en revisión» y salta un aviso.",
+          "donde": ".claude/hooks/on-prompt-submit.sh, .claude/hooks/on-stop.sh",
+          "estado": "en uso"
+        },
+        {
+          "patron": "Volver a la conversación de una tarea",
+          "tecnica": "Identificador de sesión fijo, sacado de la tarea.",
+          "para": "Retomar la charla con el agente de una tarjeta concreta, días después.",
+          "como": "El identificador de la sesión se calcula a partir del de la tarea, así siempre se encuentra.",
+          "donde": "src/main/services/claude-session.ts",
+          "estado": "en uso"
+        }
+      ]
+    },
+    {
+      "nombre": "Decidir antes de programar",
+      "patrones": [
+        {
+          "patron": "Tres planes y un veredicto",
+          "tecnica": "Debate entre varios agentes, con un juez.",
+          "para": "Elegir el enfoque de una función nueva antes de escribir código.",
+          "como": "Se investiga primero. Luego tres planes compiten y un veredicto los puntúa, citando el código.",
+          "donde": "docs/office/RESEARCH.md, docs/office/COLISEO_VERDICT.json",
+          "estado": "probado, vale",
+          "nota": "Para la vista oficina ganó el plan mínimo.",
+          "vault": [
+            {
+              "nota": "experiments/coliseo",
+              "titulo": "Coliseo (debate multiagente con veto)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
